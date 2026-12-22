@@ -11,10 +11,10 @@ authors:
 # Author notes (optional)
 
 
-date: '2026-08-22T00:00:00Z'
+date: '2026-12-22T00:00:00Z'
 
 # Schedule page publish date (NOT publication's date).
-publishDate: '2026-08-22T00:00:00Z'
+publishDate: '2026-12-22T00:00:00Z'
 
 abstract: Nighttime satellite imagery offers a promising alternative for monitoring economic activity. This work investigates whether CNNs can exploit patterns from nighttime lights to predict regional GDP in Spain. Through the preprocessing phase, we construct multi-temporal satellite images as inputs to for the predictive models. We develop and compare several CNN architectures, including a transfer-learning approach. Their performance is evaluated through a chronological train-test split. By moving beyond conventional aggregate radiance indicators, this study explores the potential of deep learning to capture spatial economic heterogeneity and improve the estimation of local activity.
 
@@ -44,7 +44,7 @@ links:
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder.
 image:
-  caption: 'Image credit: [**The Market Periodical**](https://unsplash.com/photos/pLCdAaMFLTE)'
+  caption: 'Image credit: [**Uncharted Territories**](https://substackcdn.com/image/fetch/$s_!wG_3!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8cc00426-b870-4c8a-9d45-b6ccc053f736_1247x1080.gif)'
   focal_point: ''
   preview_only: false
 
@@ -73,7 +73,10 @@ Accurate measurements of the economic characteristics of populations have a deci
 For these reasons, our scope of work is limited to Spanish regions as an independant national public specialized statistical institution provides quarterly GDP estimates dating back to the 2000s. Because this source operates at a national level and makes numerical revisions if necessary, we don’t have to worry about methodological changes in the data calculations. Hence, this work aims at predicting Spanish autonomous regions GDP with different CNN architectures by using solely satellite nighttime pictures as inputs. Due to data availability, we only retained the GDP.
 
 [![Click to enlarge](pandemic_comparison.png)](pandemic_comparison.png)
-<div style="text-align: center;">Figure 1 : Castilla-La Mancha just before the 2020 pandemic lockdown (left) versus in the middle of it (right)</div>
+<div style="text-align: center;">Figure 1 : Castilla-La Mancha just before the 2020 pandemic lockdown (left) versus in the middle of it (right)$^{1} $</div>
+
+> [!NOTE]
+>$^{1} $Several studies have examined the impact of lockdowns on light pollution. In Spain, Granada recorded a 20% decrease in light emissions [Bustamante-Calabria et al., 2021].
 
 ## 1. Datasets
 
@@ -99,7 +102,10 @@ $(W_{resize}, H_{resize}) = (s*W_{original}, s*H_{original})$
 Normalization is applied to increase contrast and retain brightness consistency across the dataset. Finally, we pad the way with zeros to reach the targeted size for the other dimension and obtain a final one-channel picture (Figure 2). To increase variance in GDP growth rates and support the model accuracy, the numerical data are also being normalized.
 
 [![Click to enlarge](Transformed_NTL_2012_01_Comunitat_Valenciana.png)](Transformed_NTL_2012_01_Comunitat_Valenciana.png)
-<div style="text-align: center;">Figure 2 : Preprocessing pipeline applied to the image of the (coastal) Valencian Community from January 2012</div>
+<div style="text-align: center;">Figure 2 : Preprocessing pipeline applied to the image of the (coastal) Valencian Community from January 2012$^{2}$</div>
+
+> [!NOTE]
+>$^{2} $Normalization does not reduce the information related to nighttime lights; the dimming is merely a visualization effect, since all images are displayed using the same scale of pixel values. We maintain this presentation to demonstrate the desired effect.
 
 Because of the small number of GDP labels, we ought to use as much data as possible to train our model. We also have an issue of representativity at hand as we have for now monthly images and quarterly observations. Assigning one month of the preceding quarter to forecast the next one could cause a problem of representativity where a sharp change in one or two months in NTL could be linked to a corresponding volatility change in GDP. Similarly, assigning each months independantly would not make little economic sense as well as triggering the same problem mentioned above where the same GDP labels would be associated with potentially 2 very different stories. To avoid the matter, we apply instead multi-temporal stacking (Figure 3), allowing us to exploit the three months of the preceeding quarter as three channels that will be used as inputs by our CNNs (compared to the usual RGB representation). This sampling technique has already been used effectively in land-cover classification to represent bi-monthly or seasonal periods (respectively Lee et al., 2020 and La Rosa et al., 2019) and is generally common when treating video inputs where each channel corresponds to a frame (Kim et al., 2022). Technically, this implies our models could be used for nowcasting applications by choosing different inputs. But to ensure the statistical properties and accuracy of our models, the three most recent months are necessary with as much observations as possible on the last month if there’s a potential strong volatility in daily NTL, even if it is concentrated in only a few pixels.
 
