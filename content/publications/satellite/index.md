@@ -16,7 +16,7 @@ date: '2026-12-22T00:00:00Z'
 # Schedule page publish date (NOT publication's date).
 publishDate: '2026-12-22T00:00:00Z'
 
-abstract: Nighttime satellite imagery offers a promising alternative for monitoring economic activity. This work investigates whether CNNs can exploit patterns from nighttime lights to predict regional GDP in Spain. Through the preprocessing phase, we construct multi-temporal satellite images as inputs to for the predictive models. We develop and compare several CNN architectures, including a transfer-learning approach. Their performance is evaluated through a chronological train-test split. By moving beyond conventional aggregate radiance indicators, this study explores the potential of deep learning to capture spatial economic heterogeneity and improve the estimation of local activity.
+abstract: Nighttime satellite imagery offers a promising alternative for monitoring economic activity. This work investigates whether CNNs can exploit patterns from nighttime lights to predict regional GDP in Spain. Through the preprocessing phase, we construct multi-temporal satellite images as inputs for the predictive models. We develop and compare several CNN architectures, including a transfer-learning approach. Their performance is evaluated through a chronological train-test split. By moving beyond conventional aggregate radiance indicators, this study explores the potential of deep learning to capture spatial economic heterogeneity and improve the estimation of local activity.
 
 # Summary. An optional shortened abstract.
 summary: GDP Forecasting for Spain's Regions Based on Satellite Images Using Convolutional Neural Networks (CNN)
