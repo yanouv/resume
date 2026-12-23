@@ -80,12 +80,12 @@ Pour que ces promesses se concrétisent, les acteurs des marchés sont à la rec
 
 La promesse des stablecoins est une stabilité forte de leurs cours similaire aux monnaies légales. Cependant, les émetteurs de ces crypto-actifs sont très souvent indépendants, voire complètement anonymes. Si le financement de l’économie s’y reporte en partie, alors le mécanisme qui garantit aux stablecoins leurs cours doit être robuste car ils restent soumis à la spéculation. Or, en cas de défaut de confiance ou du système, un phénomène de panique peut survenir et la valeur de l’actif s’effondre : c’est ce qui est arrivé au stablecoin NuBits en 2018 ou à l’écosystème TerraUSD en 2022 (graphique 2B). Ces effondrements, rapides et brutaux, témoignent de l’instabilité générale des stablecoins et des risques qu’ils posent en matière de stabilité financière.
 
-![image](bdf_graph2a.png "Graphique 2A : Durée cumulée passée en dessous de la valeur d’ancrage des 5 principaux stablecoins (juin 2021-2023) (Source : S&P Global")
+![image](bdf_graph2a.png "Graphique 2A : Durée cumulée passée en dessous de la valeur d’ancrage des 5 principaux stablecoins (juin 2021-2023) (Source : S&P Global)")
 
 > [!NOTE]
 >  Ces 5 stablecoins visent une valeur fixe de 1 USD = 1 unité. Le prix de l’USDC a passé 1003 minutes en-dessous de 0,96$ entre juin 2021 et juin 2023.
 
-![image](bdf_graph2b.png "Graphique 2B : Cours du Luna (novembre 2021-mai 2022) (Source : Levy-Garboua, Vivien. et al. [2023]")
+![image](bdf_graph2b.png "Graphique 2B : Cours du Luna (novembre 2021-mai 2022) (Source : Levy-Garboua, Vivien. et al. [2023])")
 
 > [!NOTE]
 >   La valeur d’ancrage annoncée du Luna était de 1 USD = 1 Luna. Le Luna est la devise du système TerraUSD.
@@ -115,8 +115,3 @@ Barthélemy et al. (2021). *Cryptoactifs et stabilité financière : des risques
 Lucas Mearian (February 14, 2019), *"J.P. Morgan to launch a U.S. dollar-backed cryptocurrency"*, Computerworld, archived from the original on February 23, 2019, retrieved February 22, 2019 
 
 Governor Christopher J. Waller. *The Dollar's International Role, Speech*, Federal Reserve Board, February 15, 2024
-
-
-
-
-Add the publication's **full text** or **supplementary notes** here. You can use rich formatting such as including [code, math, and images](https://docs.hugoblox.com/content/writing-markdown-latex/).
